@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background:       #0a0a0f;
+  --surface:          #111118;
+  --surface-2:        #18181f;
+  --surface-3:        #1f1f28;
+  --border:           #2a2a35;
+  --border-subtle:    #1e1e28;
+  --text-primary:     #e8e8f0;
+  --text-secondary:   #8888a0;
+  --text-muted:       #55556a;
+  --accent:           #6c63ff;
+  --accent-hover:     #7c73ff;
+  --accent-dim:       rgba(108,99,255,0.15);
+  --accent-glow:      rgba(108,99,255,0.3);
+  --success:          #22c55e;
+  --warning:          #f59e0b;
+  --danger:           #ef4444;
+  --info:             #3b82f6;
+  --radius:           10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+::selection { background: var(--accent-dim); color: var(--text-primary); }
+
+.glass {
+  background: rgba(17,17,24,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glow-accent { box-shadow: 0 0 20px var(--accent-glow); }
+
+@keyframes pulse-slow { 0%,100%{opacity:1} 50%{opacity:0.5} }
+@keyframes slide-up   { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fade-in    { from{opacity:0} to{opacity:1} }
+@keyframes shimmer    { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+
+.animate-pulse-slow { animation: pulse-slow 2s ease-in-out infinite; }
+.animate-slide-up   { animation: slide-up 0.3s ease forwards; }
+.animate-fade-in    { animation: fade-in 0.2s ease forwards; }
+
+.skeleton {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  animation: shimmer 1.5s infinite;
+}
